@@ -1,9 +1,6 @@
 import { useAuthStore } from "@/store/useAuthStore";
 
-const DEFAULT_API_BASE = import.meta.env.PROD
-  ? "https://api.hextorq.tech/projects"
-  : "http://localhost:4001";
-const BASE = import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE;
+const BASE = "https://api.hextorq.tech/projects";
 
 export class ApiError extends Error {
   status: number;

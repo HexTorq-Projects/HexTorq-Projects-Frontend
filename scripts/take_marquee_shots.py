@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 # Config
 # --------------------------------------------------------------------------- #
 SITE = "https://projects.hextorq.tech"
-API = "https://git-pipeline.metatronhost.in/hextorq-projects-web"
+API = "https://api.hextorq.tech/projects"
 
 FRONTEND_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(FRONTEND_ROOT, "public", "marquee", "raw")
