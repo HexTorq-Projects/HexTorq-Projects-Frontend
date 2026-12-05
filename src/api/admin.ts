@@ -404,6 +404,31 @@ export function useScheduleMeet() {
   });
 }
 
+export function useUpdateMeet() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      scheduledAt?: string;
+      meetLink?: string;
+      status?: "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
+      note?: string;
+    }) =>
+      adminApiFetch<MeetSchedule>(`/admin/calendar/meets/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+        auth: true,
+      }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "calendar"] });
+      qc.invalidateQueries({ queryKey: ["admin", "delivery"] });
+    },
+  });
+}
+
 export function useScheduleVisit() {
   const qc = useQueryClient();
   return useMutation({
